@@ -26,17 +26,10 @@
     <div class="carte-perso" id="cartePerso">
       <p class="crew" id="crew"></p>
       <h2 class="nom-perso" id="nomPerso"></h2>
-      <div class="timer-zone" id="timerZone">
-        <div class="timer-track">
-          <div class="timer-fill" id="timerFill"></div>
-        </div>
-        <p class="timer-label">Révélation dans <span id="compte">10</span>s</p>
-      </div>
-      <button type="button" class="btn-reveler" id="btnReveler">👁 Révéler la pose</button>
     </div>
 
-    <!-- Pose révélée -->
-    <div class="pose-zone" id="poseZone" hidden>
+    <!-- Pose : visible d'emblée, l'animateur doit tout voir -->
+    <div class="pose-zone">
       <p class="pose-label">Pose officielle</p>
       <p class="pose-texte" id="poseTex"></p>
     </div>

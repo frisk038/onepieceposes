@@ -12,23 +12,16 @@ const PERSOS = (typeof CHARACTERS !== 'undefined' && CHARACTERS.length)
     ];
 
 // ── État ────────────────────────────────────────────────────────────────
-let persoActuel  = null;
-let timerID      = null;
-let timerRestant = 10;
+let persoActuel = null;
 
 // ── DOM ─────────────────────────────────────────────────────────────────
 const ecranAccueil = document.getElementById('ecranAccueil');
 const ecranPerso   = document.getElementById('ecranPerso');
 const btnTirer     = document.getElementById('btnTirer');
-const btnReveler   = document.getElementById('btnReveler');
 const btnRejouer   = document.getElementById('btnRejouer');
 const nomPerso     = document.getElementById('nomPerso');
 const crewEl       = document.getElementById('crew');
-const poseZone     = document.getElementById('poseZone');
 const poseTex      = document.getElementById('poseTex');
-const timerZone    = document.getElementById('timerZone');
-const timerFill    = document.getElementById('timerFill');
-const compte       = document.getElementById('compte');
 
 // ── Helpers ─────────────────────────────────────────────────────────────
 function setAccent(couleur) {
@@ -42,75 +35,28 @@ function tirerAuHasard() {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-// ── Timer ────────────────────────────────────────────────────────────────
-function stopTimer() {
-  clearInterval(timerID);
-  timerID = null;
-}
-
-function startTimer() {
-  stopTimer();
-  timerRestant = 10;
-  compte.textContent = timerRestant;
-  timerFill.style.transition = 'none';
-  timerFill.style.width = '100%';
-
-  // Lance la barre de progression après un frame pour que la transition CSS s'applique
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    timerFill.style.transition = 'width 10s linear';
-    timerFill.style.width = '0%';
-  }));
-
-  timerID = setInterval(() => {
-    timerRestant--;
-    compte.textContent = timerRestant;
-    if (timerRestant <= 0) {
-      stopTimer();
-      revelerPose();
-    }
-  }, 1000);
-}
-
 // ── Afficher un personnage ───────────────────────────────────────────────
+// L'animateur voit tout d'un coup : équipage, nom et pose.
 function afficherPersonnage(perso) {
   persoActuel = perso;
   setAccent(perso.color);
 
-  crewEl.textContent   = perso.crew  || '';
+  crewEl.textContent   = perso.crew || '';
   nomPerso.textContent = perso.name;
-
-  poseZone.hidden   = true;
-  timerZone.hidden  = false;
-  btnReveler.hidden = false;
-  poseTex.textContent = '';
-}
-
-// ── Révéler la pose ──────────────────────────────────────────────────────
-function revelerPose() {
-  stopTimer();
-  timerZone.hidden  = true;
-  btnReveler.hidden = true;
-  poseTex.textContent = persoActuel.pose;
-  poseZone.hidden   = false;
+  poseTex.textContent  = perso.pose;
 }
 
 // ── Transitions d'écran ──────────────────────────────────────────────────
 function allerVersPerso() {
-  const perso = tirerAuHasard();
-  afficherPersonnage(perso);
-
+  afficherPersonnage(tirerAuHasard());
   ecranAccueil.hidden = true;
   ecranPerso.hidden   = false;
-  startTimer();
 }
 
 function rejouer() {
-  const perso = tirerAuHasard();
-  afficherPersonnage(perso);
-  startTimer();
+  afficherPersonnage(tirerAuHasard());
 }
 
 // ── Événements ───────────────────────────────────────────────────────────
 btnTirer.addEventListener('click', allerVersPerso);
-btnReveler.addEventListener('click', revelerPose);
 btnRejouer.addEventListener('click', rejouer);
