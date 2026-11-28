@@ -12,6 +12,11 @@
 
 /* ─── Reset ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
+
+/* L'attribut hidden doit toujours gagner : sans !important, n'importe quelle
+   règle auteur posant display (ex. .ecran-accueil { display: flex }) écrase le
+   display:none de la feuille de style du navigateur, et hidden=true ne fait rien. */
+[hidden] { display: none !important; }
 body {
   margin: 0;
   min-height: 100dvh;
@@ -114,7 +119,6 @@ body {
   gap: 1.5rem;
   align-items: center;
 }
-.ecran-perso[hidden] { display: none; }
 
 .carte-perso {
   width: 100%;
