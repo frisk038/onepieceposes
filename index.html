@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Piece Poses</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="retour" href="https://frisk038.github.io/OnePieceGames/">← Tous les jeux</a>
+
+<main class="jeu">
+  <header class="entete">
+    <h1>One Piece <span class="accent-mot">Poses</span></h1>
+    <p class="sous-titre">L'animateur tire un perso — tout le monde pose en même temps !</p>
+  </header>
+
+  <!-- Écran initial -->
+  <section class="ecran ecran-accueil" id="ecranAccueil">
+    <button type="button" class="btn-tirer" id="btnTirer">🎲 Tirer un personnage</button>
+  </section>
+
+  <!-- Écran personnage (caché au départ) -->
+  <section class="ecran ecran-perso" id="ecranPerso" hidden aria-live="polite">
+    <div class="carte-perso" id="cartePerso">
+      <p class="crew" id="crew"></p>
+      <h2 class="nom-perso" id="nomPerso"></h2>
+      <div class="timer-zone" id="timerZone">
+        <div class="timer-bar" id="timerBar"></div>
+        <p class="timer-label" id="timerLabel">Révélation dans <span id="compte">10</span>s</p>
+      </div>
+      <button type="button" class="btn-reveler" id="btnReveler">👁 Révéler la pose</button>
+    </div>
+
+    <!-- Pose révélée -->
+    <div class="pose-zone" id="poseZone" hidden>
+      <p class="pose-label">Pose officielle</p>
+      <p class="pose-texte" id="poseTex"></p>
+    </div>
+
+    <button type="button" class="btn-rejouer" id="btnRejouer">🔄 Rejouer</button>
+  </section>
+</main>
+
+<script src="characters.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
