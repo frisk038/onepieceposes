@@ -1,44 +1,61 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>One Piece Poses</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Piece Poses — Party game</title>
+  <meta name="description" content="Sans vous concerter, imitez la pose la plus iconique du personnage One Piece tiré au sort !" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕺</text></svg>" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<a class="retour" href="https://frisk038.github.io/OnePieceGames/">← Tous les jeux</a>
+  <div class="waves-top"></div>
 
-<main class="jeu">
-  <header class="entete">
-    <h1>One Piece <span class="accent-mot">Poses</span></h1>
-    <p class="sous-titre">L'animateur tire un perso — tout le monde pose en même temps !</p>
+  <header>
+    <div class="header-inner">
+      <div class="game-icon">🕺</div>
+      <h1>One Piece <span>Poses</span></h1>
+      <p class="subtitle">L'animateur tire un perso — tout le monde pose en même temps !</p>
+      <a class="back-btn" href="https://frisk038.github.io/OnePieceGames/">← Tous les jeux</a>
+    </div>
   </header>
 
-  <!-- Écran initial -->
-  <section class="ecran ecran-accueil" id="ecranAccueil">
-    <button type="button" class="btn-tirer" id="btnTirer">🎲 Tirer un personnage</button>
-  </section>
+  <main>
+    <section class="game">
 
-  <!-- Écran personnage (caché au départ) -->
-  <section class="ecran ecran-perso" id="ecranPerso" hidden aria-live="polite">
-    <div class="carte-perso" id="cartePerso">
-      <p class="crew" id="crew"></p>
-      <h2 class="nom-perso" id="nomPerso"></h2>
-    </div>
+      <!-- Écran initial -->
+      <div class="ecran ecran-accueil" id="ecranAccueil">
+        <button type="button" class="btn-primary" id="btnTirer">🎲 Tirer un personnage</button>
+      </div>
 
-    <!-- Pose : visible d'emblée, l'animateur doit tout voir -->
-    <div class="pose-zone">
-      <p class="pose-label">Pose officielle</p>
-      <p class="pose-texte" id="poseTex"></p>
-    </div>
+      <!-- Écran personnage (caché au départ) -->
+      <div class="ecran ecran-perso" id="ecranPerso" hidden aria-live="polite">
+        <div class="card carte-perso" id="cartePerso">
+          <p class="crew" id="crew"></p>
+          <h2 class="nom-perso" id="nomPerso"></h2>
+        </div>
 
-    <button type="button" class="btn-rejouer" id="btnRejouer">🔄 Rejouer</button>
-  </section>
-</main>
+        <!-- Pose : visible d'emblée, l'animateur doit tout voir -->
+        <div class="card pose-zone">
+          <p class="pose-label">Pose officielle</p>
+          <p class="pose-texte" id="poseTex"></p>
+        </div>
 
-<script src="characters.js"></script>
-<script src="script.js"></script>
+        <button type="button" class="btn-ghost" id="btnRejouer">🔄 Rejouer</button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>⚓ Fait avec passion par <strong>frisk038</strong> — <em>Je serai le Roi des Pirates !</em></p>
+  </footer>
+
+  <div class="waves-bottom"></div>
+
+  <script src="characters.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
