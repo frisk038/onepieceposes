@@ -1,36 +1,21 @@
-// PLACEHOLDER — sera remplacé par characters.js
-// Si characters.js n'est pas chargé, on utilise ces 3 persos de démo.
-// Note : les deux noms de champ sont acceptés : "color" (characters.js) ou "accent" (legacy).
-if (typeof CHARACTERS === 'undefined') {
+// Fallback si characters.js n'est pas chargé
+if (typeof CHARACTERS === 'undefined' || !CHARACTERS.length) {
   var CHARACTERS = [
-    {
-      name: "Monkey D. Luffy",
-      crew: "Chapeau de Paille",
-      color: "#e63946",
-      pose: "Bras tendus en arrière, bouche grande ouverte, regard vers l'horizon : « Je serai le Roi des Pirates ! »"
-    },
-    {
-      name: "Roronoa Zoro",
-      crew: "Chapeau de Paille",
-      color: "#2a9d8f",
-      pose: "Trois sabres en bouche et dans les mains, bras croisés, yeux fermés, posture de méditation guerrière."
-    },
-    {
-      name: "Nami",
-      crew: "Chapeau de Paille",
-      color: "#f39c12",
-      pose: "Bâton météo pointé vers le ciel, sourire malicieux, main sur la hanche."
-    }
+    { name: "Monkey D. Luffy", crew: "Chapeau de Paille", color: "#e63946",
+      pose: "Gear Second : genoux fléchis, buste penché, poing au sol" },
+    { name: "Roronoa Zoro",    crew: "Chapeau de Paille", color: "#2a9d8f",
+      pose: "Santoryu : sabre en bouche, un dans chaque main, en garde" },
+    { name: "Nami",            crew: "Chapeau de Paille", color: "#f4a261",
+      pose: "Thunderbolt Tempo : bras levé, Clima-Tact brandi vers le ciel" },
   ];
 }
 
-// ─── État ────────────────────────────────────────────────
-let persoActuel = null;
-let timerInterval = null;
-let timerDuration = 10; // secondes
-let timerRestant = timerDuration;
+// ── État ────────────────────────────────────────────────────────────────
+let persoActuel  = null;
+let timerID      = null;
+let timerRestant = 10;
 
-// ─── Éléments DOM ───────────────────────────────────────
+// ── DOM ─────────────────────────────────────────────────────────────────
 const ecranAccueil = document.getElementById('ecranAccueil');
 const ecranPerso   = document.getElementById('ecranPerso');
 const btnTirer     = document.getElementById('btnTirer');
@@ -41,113 +26,90 @@ const crewEl       = document.getElementById('crew');
 const poseZone     = document.getElementById('poseZone');
 const poseTex      = document.getElementById('poseTex');
 const timerZone    = document.getElementById('timerZone');
-const timerBar     = document.getElementById('timerBar');
+const timerFill    = document.getElementById('timerFill');
 const compte       = document.getElementById('compte');
-const cartePerso   = document.getElementById('cartePerso');
-const accentMot    = document.querySelector('.accent-mot');
 
-// ─── Helpers ─────────────────────────────────────────────
+// ── Helpers ─────────────────────────────────────────────────────────────
 function setAccent(couleur) {
-  document.documentElement.style.setProperty('--accent', couleur);
+  document.documentElement.style.setProperty('--accent', couleur || '#e8b84b');
 }
 
-function resetTimer() {
-  clearInterval(timerInterval);
-  timerRestant = timerDuration;
-  compte.textContent = timerRestant;
-  timerBar.classList.remove('running');
-  // reset la barre CSS (force reflow)
-  void timerBar.offsetWidth;
-  timerBar.style.setProperty('--duree', timerDuration + 's');
+function tirerAuHasard() {
+  const pool = CHARACTERS.length > 1
+    ? CHARACTERS.filter(c => c !== persoActuel)
+    : CHARACTERS;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// ── Timer ────────────────────────────────────────────────────────────────
+function stopTimer() {
+  clearInterval(timerID);
+  timerID = null;
 }
 
 function startTimer() {
-  resetTimer();
-  // Lance l'animation CSS de la barre
-  timerBar.style.transition = `transform ${timerDuration}s linear, background .6s ease`;
-  requestAnimationFrame(() => {
-    timerBar.classList.add('running');
-  });
+  stopTimer();
+  timerRestant = 10;
+  compte.textContent = timerRestant;
+  timerFill.style.transition = 'none';
+  timerFill.style.width = '100%';
 
-  timerInterval = setInterval(() => {
+  // Lance la barre de progression après un frame pour que la transition CSS s'applique
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    timerFill.style.transition = 'width 10s linear';
+    timerFill.style.width = '0%';
+  }));
+
+  timerID = setInterval(() => {
     timerRestant--;
     compte.textContent = timerRestant;
     if (timerRestant <= 0) {
-      clearInterval(timerInterval);
+      stopTimer();
       revelerPose();
     }
   }, 1000);
 }
 
-function stopTimer() {
-  clearInterval(timerInterval);
-  timerBar.style.transition = 'background .6s ease';
-  timerBar.classList.remove('running');
+// ── Afficher un personnage ───────────────────────────────────────────────
+function afficherPersonnage(perso) {
+  persoActuel = perso;
+  setAccent(perso.color);
+
+  crewEl.textContent   = perso.crew  || '';
+  nomPerso.textContent = perso.name;
+
+  poseZone.hidden   = true;
+  timerZone.hidden  = false;
+  btnReveler.hidden = false;
+  poseTex.textContent = '';
 }
 
-// ─── Révéler la pose ─────────────────────────────────────
+// ── Révéler la pose ──────────────────────────────────────────────────────
 function revelerPose() {
   stopTimer();
-  timerZone.hidden = true;
+  timerZone.hidden  = true;
   btnReveler.hidden = true;
   poseTex.textContent = persoActuel.pose;
-  poseZone.hidden = false;
+  poseZone.hidden   = false;
 }
 
-// ─── Tirer un personnage ─────────────────────────────────
-function tirerPersonnage() {
-  if (!CHARACTERS || CHARACTERS.length === 0) return;
+// ── Transitions d'écran ──────────────────────────────────────────────────
+function allerVersPerso() {
+  const perso = tirerAuHasard();
+  afficherPersonnage(perso);
 
-  // Choisir un perso différent du précédent si possible
-  let candidats = CHARACTERS.filter(c => c !== persoActuel);
-  if (candidats.length === 0) candidats = CHARACTERS;
-  persoActuel = candidats[Math.floor(Math.random() * candidats.length)];
-
-  // Mettre à jour l'accent (supporte "color" ou "accent")
-  setAccent(persoActuel.color || persoActuel.accent || '#e8b84b');
-
-  // Mettre à jour le contenu
-  crewEl.textContent   = persoActuel.crew || '';
-  nomPerso.textContent = persoActuel.name;
-  poseTex.textContent  = '';
-  poseZone.hidden      = true;
-  timerZone.hidden     = false;
-  btnReveler.hidden    = false;
+  ecranAccueil.hidden = true;
+  ecranPerso.hidden   = false;
+  startTimer();
 }
 
-// ─── Transition vers l'écran perso ───────────────────────
-function afficherPerso() {
-  tirerPersonnage();
-
-  ecranAccueil.classList.add('fade-out');
-  setTimeout(() => {
-    ecranAccueil.hidden = true;
-    ecranPerso.hidden   = false;
-    ecranPerso.classList.add('fade-in');
-    // On retire la classe après l'animation
-    ecranPerso.addEventListener('animationend', () => {
-      ecranPerso.classList.remove('fade-in');
-    }, { once: true });
-    startTimer();
-  }, 300);
-}
-
-// ─── Rejouer ─────────────────────────────────────────────
 function rejouer() {
-  // Fade out
-  ecranPerso.classList.add('fade-out');
-  setTimeout(() => {
-    tirerPersonnage();
-    ecranPerso.classList.remove('fade-out');
-    ecranPerso.classList.add('fade-in');
-    ecranPerso.addEventListener('animationend', () => {
-      ecranPerso.classList.remove('fade-in');
-    }, { once: true });
-    startTimer();
-  }, 300);
+  const perso = tirerAuHasard();
+  afficherPersonnage(perso);
+  startTimer();
 }
 
-// ─── Événements ──────────────────────────────────────────
-btnTirer.addEventListener('click', afficherPerso);
+// ── Événements ───────────────────────────────────────────────────────────
+btnTirer.addEventListener('click', allerVersPerso);
 btnReveler.addEventListener('click', revelerPose);
 btnRejouer.addEventListener('click', rejouer);
