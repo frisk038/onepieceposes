@@ -1,14 +1,15 @@
-// Fallback si characters.js n'est pas chargé
-if (typeof CHARACTERS === 'undefined' || !CHARACTERS.length) {
-  var CHARACTERS = [
-    { name: "Monkey D. Luffy", crew: "Chapeau de Paille", color: "#e63946",
-      pose: "Gear Second : genoux fléchis, buste penché, poing au sol" },
-    { name: "Roronoa Zoro",    crew: "Chapeau de Paille", color: "#2a9d8f",
-      pose: "Santoryu : sabre en bouche, un dans chaque main, en garde" },
-    { name: "Nami",            crew: "Chapeau de Paille", color: "#f4a261",
-      pose: "Thunderbolt Tempo : bras levé, Clima-Tact brandi vers le ciel" },
-  ];
-}
+// Personnages fournis par characters.js (const CHARACTERS global).
+// Fallback minimal si le fichier n'a pas été chargé — sans redéclarer CHARACTERS.
+const PERSOS = (typeof CHARACTERS !== 'undefined' && CHARACTERS.length)
+  ? CHARACTERS
+  : [
+      { name: "Monkey D. Luffy", crew: "Chapeau de Paille", color: "#e63946",
+        pose: "Gear Second : genoux fléchis, buste penché, poing au sol" },
+      { name: "Roronoa Zoro",    crew: "Chapeau de Paille", color: "#2a9d8f",
+        pose: "Santoryu : sabre en bouche, un dans chaque main, en garde" },
+      { name: "Nami",            crew: "Chapeau de Paille", color: "#f4a261",
+        pose: "Thunderbolt Tempo : bras levé, Clima-Tact brandi vers le ciel" },
+    ];
 
 // ── État ────────────────────────────────────────────────────────────────
 let persoActuel  = null;
@@ -35,9 +36,9 @@ function setAccent(couleur) {
 }
 
 function tirerAuHasard() {
-  const pool = CHARACTERS.length > 1
-    ? CHARACTERS.filter(c => c !== persoActuel)
-    : CHARACTERS;
+  const pool = PERSOS.length > 1
+    ? PERSOS.filter(c => c !== persoActuel)
+    : PERSOS;
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
